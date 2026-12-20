@@ -1,5 +1,7 @@
 # ModernWPF UI Library
 
+我删掉了所有风格样式 所以没看到当然很正常
+
 This fork project made a big difference in Windows process. Now you can Re-write your window height.
 And i added many feature that lost when using WindowChrome (belike: SnapLayout、SYSMENU)
 
@@ -13,38 +15,7 @@ Fork from https://github.com/wherewhere/ModernWpf
 * Targets .NET 10+. Runs on Windows 10 and above.
 
 ## Quick start
-1. Create a new WPF app.
 
-2. Install from NuGet `Install-Package ModernWpfUI`.
+It's not useable but helpful for you development
 
-3. Edit App.xaml to following:
-```xaml
-<Application
-    ...
-    xmlns:ui="http://schemas.modernwpf.com/2019">
-    <Application.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ui:ThemeResources />
-                <ui:XamlControlsResources />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </Application.Resources>
-</Application>
-```
-
-4. Edit MainWindow.xaml to following:
-```xaml
-<Window
-    ...
-    xmlns:ui="http://schemas.modernwpf.com/2019"
-    ui:WindowHelper.UseModernWindowStyle="True">
-    <ui:SimpleStackPanel Margin="12" Spacing="24">
-        <TextBlock Text="My first ModernWPF app" Style="{StaticResource HeaderTextBlockStyle}" />
-        <Button Content="I am a button" />
-        <Button Content="I am an accent button" Style="{StaticResource AccentButtonStyle}" />
-    </ui:SimpleStackPanel>
-</Window>
-```
-
-5. See [the wiki](https://github.com/Kinnara/ModernWpf/wiki) for more information.
+-1. See [source generation](https://github.com/Kinnara/ModernWpf/wiki) for more information.
