@@ -6,7 +6,7 @@
     xmlns:primitives="clr-namespace:ModernWpf.Controls.Primitives"
     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Fonts/Fonts.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Assets/Fonts/Fonts.xaml" />
         <!--  精简后仅保留窗口风格相关的样式字典，控件样式不再加载  -->
         <ResourceDictionary Source="/ModernWpf;component/Themes/Generic.xaml" />
     </ResourceDictionary.MergedDictionaries>

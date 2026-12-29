@@ -1,8 +1,19 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using Windows.System;
+using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.Graphics.Gdi;
+using Windows.Win32.UI.Controls;
+using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace ModernWpf.Controls.Primitives
 {
@@ -204,43 +215,31 @@ namespace ModernWpf.Controls.Primitives
 
         #endregion
 
-        #region FixMaximizedWindow
+        #region WpfChromeAttach
 
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static readonly DependencyProperty FixMaximizedWindowProperty =
-            DependencyProperty.RegisterAttached(
-                "FixMaximizedWindow",
-                typeof(bool),
-                typeof(WindowHelper),
-                new PropertyMetadata(false, OnFixMaximizedWindowChanged));
+        public static readonly DependencyProperty WpfChromeAttachProperty =
+           DependencyProperty.RegisterAttached(
+               "WpfChromeAttach",
+               typeof(WpfChrome),
+               typeof(WindowHelper),
+               new PropertyMetadata(OnWpfChromeAttachChanged));
 
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static bool GetFixMaximizedWindow(Window window)
+        public static WpfChrome GetWpfChromeAttach(Window window)
         {
-            return (bool)window.GetValue(FixMaximizedWindowProperty);
+            return (WpfChrome)window.GetValue(WpfChromeAttachProperty);
         }
 
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static void SetFixMaximizedWindow(Window window, bool value)
+        public static void SetWpfChromeAttach(Window window, WpfChrome value)
         {
-            window.SetValue(FixMaximizedWindowProperty, value);
+            window.SetValue(WpfChromeAttachProperty, value);
         }
-
-        private static void OnFixMaximizedWindowChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        private static void OnWpfChromeAttachChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is Window window)
+            if (e.NewValue is null)
             {
-                if ((bool)e.NewValue)
-                {
-                    MaximizedWindowFixer.SetMaximizedWindowFixer(window, new MaximizedWindowFixer());
-                }
-                else
-                {
-                    window.ClearValue(MaximizedWindowFixer.MaximizedWindowFixerProperty);
-                }
+                (e.OldValue as WpfChrome)?.Dispose();
             }
         }
-
         #endregion
 
         public static void SetWindowStyle(Window window)
@@ -257,8 +256,6 @@ namespace ModernWpf.Controls.Primitives
             void ApplyDarkMode()
             {
                 var theme = ThemeManager.GetActualTheme(window);
-
-                
 
                 bool IsDark(ElementTheme theme)
                 {
@@ -289,21 +286,19 @@ namespace ModernWpf.Controls.Primitives
 
                 if (window.IsLoaded)
                 {
-                    window.RemoveTitleBar();
+                    AttachModerateWindow(window);
                 }
                 else
                 {
 
-                    void RemoveTitleBar(object sender, RoutedEventArgs e)
+                    void AttachWindow(object sender, RoutedEventArgs e)
                     {
-                        window.RemoveTitleBar();
+                        AttachModerateWindow(window);
                     }
 
-                    window.Loaded -= RemoveTitleBar;
-                    window.Loaded += RemoveTitleBar;
+                    window.Loaded -= AttachWindow;
+                    window.Loaded += AttachWindow;
                 }
-
-                
 
                 ThemeManager.RemoveActualThemeChangedHandler(window, handler);
                 ThemeManager.AddActualThemeChangedHandler(window, handler);
@@ -355,10 +350,26 @@ namespace ModernWpf.Controls.Primitives
             }
             else
             {
+                DisconnectWindow(window);
                 window.ClearValue(FrameworkElement.StyleProperty);
                 window.RemoveDarkMode();
                 ThemeManager.RemoveActualThemeChangedHandler(window, handler);
             }
+        }
+
+        public static void AttachModerateWindow(Window window)
+        {
+            if (window.GetValue(WpfChromeAttachProperty) is WpfChrome)
+                return;
+
+            window.SetValue(WpfChromeAttachProperty, new WpfChrome(window));
+        }
+        public static void DisconnectWindow(Window window)
+        {
+            if (window.GetValue(WpfChromeAttachProperty) is not WpfChrome)
+                return;
+
+            window.ClearValue(WpfChromeAttachProperty);
         }
     }
 }

@@ -166,10 +166,11 @@ namespace ModernWpf.Media.Utils
     // V ∈ [0.0,1.0]
     internal readonly struct HSV : IEquatable<HSV>
     {
+#pragma warning disable CS0649
         public readonly double H;
         public readonly double S;
         public readonly double V;
-
+#pragma warning restore CS0649
         #region IEquatable<HSV>
 
         public bool Equals(HSV other)

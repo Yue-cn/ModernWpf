@@ -6,17 +6,20 @@
     xmlns:local="clr-namespace:DemoApp"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.modernwpf.com/2026"
-    Title="MainWindow"
+    Title="Fluent Demo"
     Width="800"
     Height="450"
+    d:Height="650"
     ui:TitleBar.ExtendViewIntoTitleBar="True"
-    ui:WindowHelper.SystemBackdropType="None"
+    ui:TitleBar.Height="48"
+    ui:WindowHelper.SystemBackdropType="Tabbed"
     ui:WindowHelper.UseModernWindowStyle="True"
-    ResizeMode="CanResize"
+    ResizeMode="CanResizeWithGrip"
+    WindowStyle="SingleBorderWindow"
     mc:Ignorable="d">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="32" />
+            <RowDefinition Height="{Binding (ui:TitleBar.Height), RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -27,27 +30,37 @@
         <Grid
             Grid.Row="0"
             Grid.Column="0"
-            ui:TitleBar.HitResult="{x:Static ui:TitleBar.HT_SYSMENU}"
-            Background="Transparent" />
-        <Grid
-            Grid.Row="0"
-            Grid.Column="1"
+            Grid.ColumnSpan="2"
             ui:TitleBar.HitResult="{x:Static ui:TitleBar.HT_CAPTION}"
             Background="Transparent" />
-        <StackPanel
+        <Border
             Grid.Row="1"
-            Grid.Column="1"
-            Grid.ColumnSpan="2"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Orientation="Vertical">
-            <Button Padding="12,8" Click="Button_Click">Test toggle</Button>
-            <RichTextBox
-                Width="200"
-                Height="100"
-                ui:TextContextMenu.UsingTextContextMenu="True"
-                ContextMenu="{DynamicResource TextControlContextMenu}"
-                SpellCheck.IsEnabled="True" />
-        </StackPanel>
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            BorderBrush="Red"
+            BorderThickness="0">
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Vertical">
+                <Button Click="Button_Click">切换窗口主题</Button>
+                <Button
+                    Margin="0,12,0,0"
+                    Click="Button_Click"
+                    Style="{StaticResource AccentButtonStyle}">
+                    切换窗口主题
+                </Button>
+                <RichTextBox
+                    Width="200"
+                    Height="100"
+                    Margin="0,12,0,0"
+                    ui:TextContextMenu.UsingTextContextMenu="True"
+                    ContextMenu="{DynamicResource TextControlContextMenu}" />
+                <TextBox
+                    Margin="0,12,0,0"
+                    ui:ControlHelper.PlaceholderText="test"
+                    SpellCheck.IsEnabled="True" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

@@ -15,7 +15,7 @@ namespace ModernWpf
             return (T)Delegate.CreateDelegate(typeof(T), firstArgument, method);
         }
 
-        public static T? CreateDelegate<T>(Type target, string method, BindingFlags bindingAttr = DefaultLookup) where T : Delegate
+        public static T CreateDelegate<T>(Type target, string method, BindingFlags bindingAttr = DefaultLookup) where T : Delegate
         {
             if (bindingAttr != DefaultLookup)
             {
@@ -32,7 +32,7 @@ namespace ModernWpf
             }
         }
 
-        public static T? CreateDelegate<T>(object target, string method, BindingFlags bindingAttr = DefaultLookup) where T : Delegate
+        public static T CreateDelegate<T>(object target, string method, BindingFlags bindingAttr = DefaultLookup) where T : Delegate
         {
             if (bindingAttr != DefaultLookup)
             {
@@ -49,7 +49,7 @@ namespace ModernWpf
             }
         }
 
-        public static Func<TType, TProperty>? CreatePropertyGetter<TType, TProperty>(string name, BindingFlags bindingAttr = DefaultLookup, bool nonPublic = false)
+        public static Func<TType, TProperty> CreatePropertyGetter<TType, TProperty>(string name, BindingFlags bindingAttr = DefaultLookup, bool nonPublic = false)
         {
             var property = typeof(TType).GetProperty(name, bindingAttr);
             if (property != null)
@@ -63,7 +63,7 @@ namespace ModernWpf
             return null;
         }
 
-        public static Action<TType, TProperty>? CreatePropertySetter<TType, TProperty>(string name, BindingFlags bindingAttr = DefaultLookup, bool nonPublic = false)
+        public static Action<TType, TProperty> CreatePropertySetter<TType, TProperty>(string name, BindingFlags bindingAttr = DefaultLookup, bool nonPublic = false)
         {
             var property = typeof(TType).GetProperty(name, bindingAttr);
             if (property != null)

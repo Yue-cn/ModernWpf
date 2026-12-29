@@ -16,6 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Materials\Acrylic\NoiseAsset_256X256_PNG.png" />
+    <Resource Include="Assets\Materials\Acrylic\NoiseAsset_256X256_PNG.png" />
   </ItemGroup>
 </Project>

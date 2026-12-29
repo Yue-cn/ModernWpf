@@ -3,12 +3,18 @@
     <ResourceDictionary.MergedDictionaries>
         <!--  精简后仅保留窗口标题栏与亚克力材质相关字典  -->
         <ResourceDictionary Source="/ModernWpf;component/Themes/FontIconFallback.xaml" />
-        <ResourceDictionary Source="/ModernWpf;component/TitleBar/TitleBarButton.xaml" />
-        <ResourceDictionary Source="/ModernWpf;component/TitleBar/TitleBarControl.xaml" />
-        <ResourceDictionary Source="/ModernWpf;component/Materials/Acrylic/AcrylicPanel.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Assets/Materials/Acrylic/AcrylicPanel.xaml" />
 
-        <ResourceDictionary Source="/ModernWpf;component/Themes/Styles/Window.xaml" />
-        <ResourceDictionary Source="/ModernWpf;component/Themes/Styles/ContextMenu.xaml" />
-        <ResourceDictionary Source="/ModernWpf;component/Themes/Styles/MenuItem.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/TitleBar/TitleBarButton.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/TitleBar/TitleBarControl.xaml" />
+
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/Window.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/ResizeGrip.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/ScrollViewer.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/ContextMenu.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/MenuItem.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/Button.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/TextBox.xaml" />
+        <ResourceDictionary Source="/ModernWpf;component/Themes/Controls/RichTextBox.xaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

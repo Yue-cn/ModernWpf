@@ -55,11 +55,15 @@ namespace ModernWpf.Controls.Primitives
 
         private static void OnPanelLoaded(object sender, RoutedEventArgs e)
         {
-            var panel = (Panel)sender;
-            object? value = panel.GetProperty("Orientation");
+            var panel = sender as StackPanel;
+            if (panel is null)
+            {
+                return;
+            }
+            var value = panel.Orientation;
             double spacing = GetSpacing(panel);
-            Thickness margin = value != null && value is Orientation orientation ? orientation == Orientation.Horizontal ? new Thickness(0, 0, spacing, 0) : new Thickness(0, 0, 0, spacing) : new Thickness(spacing / 2, spacing / 2, spacing / 2, spacing / 2);
-            Thickness lastmargin = value == null ? margin : new Thickness(0);
+            Thickness margin = value is Orientation orientation ? orientation == Orientation.Horizontal ? new Thickness(0, 0, spacing, 0) : new Thickness(0, 0, 0, spacing) : new Thickness(spacing / 2, spacing / 2, spacing / 2, spacing / 2);
+            Thickness lastmargin = margin;
 
             // Go over the children and set margin for them:
             for (var i = 0; i < panel.Children.Count; i++)

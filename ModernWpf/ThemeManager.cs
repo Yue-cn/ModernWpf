@@ -31,7 +31,7 @@ namespace ModernWpf
             ThemeProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(OnThemeChanged));
 
             _actualThemeChangedEventArgs = new RoutedEventArgs(ActualThemeChangedEvent);
-            MenuDropAlignmentHelper.EnsureStandardPopupAlignment();
+            //MenuDropAlignmentHelper.EnsureStandardPopupAlignment();
 
             if (DesignMode.DesignModeEnabled)
             {
